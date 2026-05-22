@@ -1,0 +1,57 @@
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "lmstudio/nemotron",
+        "fallbacks": [
+          "ollama/qwen3.5"
+        ]
+      },
+      "models": {
+        "lmstudio/nemotron": {
+          "alias": "Local LM Studio"
+        },
+        "ollama/qwen3.5": {
+          "alias": "Local Ollama"
+        }
+      },
+      "experimental": {
+        "localModelLean": true
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "lmstudio": {
+        "baseUrl": "http://127.0.0.1:1234/v1",
+        "apiKey": "lmstudio",
+        "api": "openai-responses",
+        "models": [
+          {
+            "id": "nemotron",
+            "name": "NeniClaw Local Model",
+            "reasoning": false,
+            "input": [
+              "text"
+            ]
+          }
+        ]
+      },
+      "ollama": {
+        "baseUrl": "http://127.0.0.1:11434",
+        "api": "ollama",
+        "models": [
+          {
+            "id": "qwen3.5",
+            "name": "Local Ollama Model",
+            "reasoning": true,
+            "input": [
+              "text"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
